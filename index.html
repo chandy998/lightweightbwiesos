@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111821">
+  <title>Light weight B weis OS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="stage" class="stage">
+    <div class="wallpaper" aria-hidden="true">
+      <div class="wallpaper-image"></div>
+      <div class="light"></div>
+    </div>
+
+    <section id="intro" class="view intro is-active" aria-labelledby="greeting">
+      <h1 id="greeting">Welcome, Light weight B weis.</h1>
+    </section>
+
+    <section id="lock" class="view lock" hidden aria-label="Lock screen">
+      <div class="lock-time">
+        <div class="clock-line"><time data-clock></time><span data-period></span></div>
+        <p data-date class="date"></p>
+      </div>
+      <button id="unlock" class="unlock" type="button"><kbd>OK</kbd> Open Home</button>
+    </section>
+
+    <section id="home" class="view home" hidden aria-label="Home">
+      <header class="home-header">
+        <div>
+          <div class="clock-line"><time data-clock></time><span data-period></span></div>
+          <p data-date class="date"></p>
+        </div>
+      </header>
+      <div class="glass library">
+        <header class="library-header">
+          <h1>Streaming</h1>
+          <p id="tile-status" role="status"></p>
+        </header>
+        <div id="tiles" class="tiles" aria-label="App shortcuts"></div>
+      </div>
+      <nav class="glass dock" aria-label="System controls">
+        <button id="open-settings" class="glass pill dock-button" type="button"><span aria-hidden="true" class="dock-icon sliders"></span>Settings</button>
+        <button id="return-lock" class="glass pill dock-button" type="button"><span aria-hidden="true" class="dock-icon padlock"></span>Lock screen</button>
+      </nav>
+    </section>
+
+    <section id="settings" class="view overlay" hidden aria-labelledby="settings-title">
+      <div class="glass panel">
+        <header class="panel-header">
+          <h1 id="settings-title">Settings</h1>
+          <button id="settings-back" class="glass pill" type="button">Back</button>
+        </header>
+        <div class="setting-list">
+          <button id="sound" class="glass setting" type="button" aria-pressed="true">
+            <span>Startup chime</span><span class="value"></span>
+          </button>
+          <button id="motion" class="glass setting" type="button" aria-pressed="true">
+            <span>Ambient motion</span><span class="value"></span>
+          </button>
+          <button id="clock-format" class="glass setting" type="button">
+            <span>Clock format</span><span class="value"></span>
+          </button>
+          <button id="background" class="glass setting" type="button">
+            <span>Background</span><span class="value"></span>
+          </button>
+          <button id="reduced-motion" class="glass setting" type="button" aria-pressed="false">
+            <span>Reduced motion</span><span class="value"></span>
+          </button>
+          <button id="edit-shortcuts" class="glass setting" type="button">
+            <span>Customize shortcuts</span><span class="value" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p id="storage-status" class="form-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="editor" class="view overlay" hidden aria-labelledby="editor-title">
+      <div class="glass panel">
+        <header class="panel-header">
+          <h1 id="editor-title">Customize shortcuts</h1>
+          <button id="editor-back" class="glass pill" type="button">Back</button>
+        </header>
+        <div class="setting-list">
+          <button id="next-shortcut" class="glass setting" type="button">
+            <span>Shortcut slot</span><span class="value"></span>
+          </button>
+          <label class="field">Label <input id="shortcut-label" type="text" maxlength="24" autocomplete="off"></label>
+          <button id="next-icon" class="glass setting" type="button">
+            <span>Icon</span><span class="value"></span>
+          </button>
+          <label class="field">Website <input id="shortcut-url" type="text" maxlength="512" autocomplete="off" spellcheck="false" placeholder="https:// (optional)"></label>
+        </div>
+        <div class="editor-footer">
+          <button id="save-shortcut" class="glass pill" type="button">Save shortcut</button>
+          <p id="editor-status" class="form-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
