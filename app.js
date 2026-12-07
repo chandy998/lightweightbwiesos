@@ -2,8 +2,8 @@
   'use strict';
 
   // Match version.json and the asset versions in index.html for each release.
-  var currentVersion = '4.0.0';
-  var storageKey = 'lightweight-bweis.v4';
+  var currentVersion = '6.0.0';
+  var storageKey = 'lightweight-bweis.v6';
   var dayLength = 86400000;
   var refreshInterval = 900000;
   var countdownTypes = ['Off', 'Spring break', 'Birthday', 'Weekend', 'Vacation', 'Custom event'];
@@ -12,12 +12,11 @@
   var stage = byId('stage');
   var storageAvailable = true;
   var settings = loadSettings();
-  var memories;
+  var widgets;
   var weather;
   var activePanel = null;
   var panelHistory = [];
   var returnFocus = 'open-settings';
-  var expanded = false;
   var countdownDraft = settings.countdown.type;
   var lastDate = '';
   var lastMinute = '';
@@ -58,7 +57,7 @@
   }
 
   function loadSettings() {
-    var saved = read(storageKey) || read('lightweight-bweis.v3') || read('lightweight-bweis.v1') || {};
+    var saved = read(storageKey) || read('lightweight-bweis.v4') || read('lightweight-bweis.v3') || read('lightweight-bweis.v1') || {};
     var countdown = saved.countdown || {};
     var type = typeof countdown.type === 'number' && countdownTypes[countdown.type] ? countdown.type : 0;
     var date = typeof countdown.date === 'string' ? countdown.date : '';
@@ -68,8 +67,7 @@
       sound: saved.sound !== false, motion: saved.motion !== false, clock24: saved.clock24 === true,
       background: saved.background === 1 ? 1 : 0, reducedMotion: saved.reducedMotion === true,
       autoTheme: saved.autoTheme !== false, resumeWelcome: saved.resumeWelcome === true,
-      layoutShift: saved.layoutShift === true, photoPaused: saved.photoPaused === true,
-      photoShuffle: saved.photoShuffle === true, photoManifest: saved.photoManifest === true,
+      layoutShift: saved.layoutShift === true,
       countdown: { type: type, date: date, label: label }
     };
   }
@@ -146,8 +144,8 @@
     var theme = settings.autoTheme ? (phase === 'morning' ? 1 : phase === 'afternoon' ? settings.background : 0) : settings.background;
     stage.className = 'stage' + (theme === 1 ? ' theme-graphite' : '') +
       ' phase-' + (settings.autoTheme ? phase : 'manual') + (settings.motion ? '' : ' no-ambient') +
-      (settings.reducedMotion ? ' reduce-motion' : '') + (expanded ? ' expanded' : '');
-    setValue('theme-select', theme === 1 ? 'Graphite' : 'Midnight');
+      (settings.reducedMotion ? ' reduce-motion' : '');
+    setValue('theme-select', theme === 1 ? 'Graphite' : 'Alpine');
   }
 
   function applyShift() {
@@ -191,8 +189,6 @@
     setValue('motion', settings.motion ? 'On' : 'Off', settings.motion);
     setValue('reduced-motion', settings.reducedMotion ? 'On' : 'Off', settings.reducedMotion);
     setValue('layout-shift', settings.layoutShift ? 'On' : 'Off', settings.layoutShift);
-    setValue('shuffle', settings.photoShuffle ? 'On' : 'Off', settings.photoShuffle);
-    setValue('manifest', settings.photoManifest ? 'On' : 'Off', settings.photoManifest);
     write('storage-status', storageAvailable ? '' : 'Changes are available for this session only.');
     updateClock();
     renderAppearance(phaseFor(centralDate(Date.now()).getUTCHours()));
@@ -248,7 +244,7 @@
   }
 
   function installPendingVersion() {
-    if (!pendingVersion || activePanel || expanded || document.hidden || (memories && memories.busy())) return;
+    if (!pendingVersion || activePanel || document.hidden) return;
     var currentQuery = window.location.search.slice(1).split('&').filter(Boolean);
     var marker = currentQuery.filter(function (part) { return part.indexOf('displayVersion=') === 0; })[0];
     if (marker && !newer(pendingVersion, marker.slice('displayVersion='.length))) return;
@@ -341,9 +337,9 @@
     if (awaySince === null) return;
     var awayTime = Date.now() - awaySince;
     awaySince = null;
-    weather.refresh(true);
+    weather.refresh(true); widgets.refresh();
     checkVersion(true);
-    if (settings.resumeWelcome && !activePanel && !expanded && awayTime >= 30000 && Date.now() - lastWelcome >= 30000) {
+    if (settings.resumeWelcome && !activePanel && awayTime >= 30000 && Date.now() - lastWelcome >= 30000) {
       showWelcome(true);
     }
   }
@@ -366,7 +362,6 @@
     });
     if (!activePanel && document.activeElement && buttons.indexOf(document.activeElement) !== -1 &&
         dashboardControls().indexOf(document.activeElement) === -1) {
-      if (expanded) setExpanded(false);
       var visible = dashboardControls();
       if (visible.length) visible[0].focus();
     }
@@ -388,27 +383,16 @@
   }
 
   var panelFocus = {
-    settings: 'photos-link', photos: 'import-photos', appearance: 'theme-select', countdown: 'countdown-type'
+    settings: 'appearance-link', appearance: 'theme-select', countdown: 'countdown-type'
   };
-
-  function setExpanded(value) {
-    expanded = value;
-    var button = byId('photo-expand');
-    button.setAttribute('aria-label', expanded ? 'Exit expanded slideshow' : 'Expand slideshow');
-    button.setAttribute('aria-pressed', String(expanded));
-    renderAppearance(phaseFor(centralDate(Date.now()).getUTCHours()));
-    if (!expanded) installPendingVersion();
-  }
 
   function enterPanel(name, source) {
     finishWelcome();
-    if (expanded) setExpanded(false);
     if (activePanel) {
       panelHistory.push({ name: activePanel, source: source });
       byId(activePanel + '-panel').hidden = true;
     } else returnFocus = source;
     activePanel = name;
-    if (name === 'photos') memories.openPicker();
     if (name === 'countdown') setupCountdown();
     byId('dialog-layer').hidden = false;
     byId(name + '-panel').hidden = false;
@@ -483,12 +467,9 @@
     var key = namedKeys[event.key] || keyCodes[code];
     if (!key) return;
     if (key === 'back') {
-      if (!activePanel && !expanded) return;
+      if (!activePanel) return;
       event.preventDefault();
-      if (!event.repeat) {
-        if (activePanel) closePanel();
-        else setExpanded(false);
-      }
+      if (!event.repeat) closePanel();
       return;
     }
     var tag = active.tagName;
@@ -498,10 +479,9 @@
       if (event.repeat) return;
       retryChime();
       if (tag === 'BUTTON') active.click();
-      else if (!activePanel && !expanded) byId('open-settings').click();
+      else if (!activePanel) byId('open-settings').click();
     } else if (activePanel) {
       if (key === 'up' || key === 'down') step(controls(byId(activePanel + '-panel')), active, key === 'up' ? -1 : 1, false);
-      else if (active.id === 'save-caption' || active.id === 'remove-photo') byId(key === 'right' ? 'remove-photo' : 'save-caption').focus();
     } else navigateDashboard(key, active);
   });
 
@@ -518,13 +498,10 @@
         chimePlayed = false;
         tryChime(true);
       }
-      if (setting === 'photoManifest') memories.syncManifest();
     };
   }
 
   bindPanel('open-settings', 'settings');
-  bindPanel('photo-add', 'photos');
-  bindPanel('photos-link', 'photos');
   bindPanel('appearance-link', 'appearance');
   bindPanel('countdown-link', 'countdown');
   bindPanel('countdown-widget', 'countdown');
@@ -537,8 +514,6 @@
   bindToggle('motion', 'motion');
   bindToggle('reduced-motion', 'reducedMotion');
   bindToggle('layout-shift', 'layoutShift');
-  bindToggle('shuffle', 'photoShuffle');
-  bindToggle('manifest', 'photoManifest');
 
   byId('theme-select').onclick = function () {
     settings.background = stage.className.indexOf('theme-graphite') !== -1 ? 0 : 1;
@@ -546,7 +521,6 @@
     save();
     renderPreferences();
   };
-  byId('photo-expand').onclick = function () { setExpanded(!expanded); };
   byId('countdown-type').onclick = function () {
     countdownDraft = (countdownDraft + 1) % countdownTypes.length;
     renderCountdownEditor();
@@ -574,10 +548,7 @@
     read: read, store: store, request: requestJSON, timeLabel: centralTime,
     today: function () { return lastDate; }
   });
-  memories = window.createDisplayMemories({
-    settings: settings, request: requestJSON, save: save, controlsChanged: adjustControls,
-    isManaging: function () { return activePanel === 'photos'; }
-  });
+  widgets = window.createDisplayWidgets({ request: requestJSON, read: read, store: store });
 
   window.addEventListener('resize', fitStage);
   window.addEventListener('focus', refreshOnReturn);
@@ -589,10 +560,10 @@
     if (document.hidden) rememberAway();
     else refreshOnReturn();
   });
-  window.addEventListener('online', function () { weather.refresh(true); checkVersion(true); });
-  window.addEventListener('offline', function () { weather.refresh(true); });
+  window.addEventListener('online', function () { weather.refresh(true); widgets.refresh(); checkVersion(true); });
+  window.addEventListener('offline', function () { weather.refresh(true); widgets.refresh(); });
 
-  weather.refresh(true);
+  weather.refresh(true); widgets.refresh();
   checkVersion(true);
   if (!document.hidden) showWelcome(false);
   else rememberAway();
@@ -600,11 +571,12 @@
   window.setInterval(function () {
     if (document.hidden) return;
     updateClock();
-    if (!activePanel) memories.tick();
+    if (!activePanel) widgets.tick();
   }, 1000);
   window.setInterval(function () {
     if (document.hidden) return;
     weather.refresh(false);
+    widgets.refresh();
     checkVersion(false);
   }, 60000);
 }());

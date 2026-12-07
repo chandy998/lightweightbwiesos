@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1320">
   <title>Light weight B weis OS</title>
-  <link rel="stylesheet" href="styles.css?v=4.0.0">
-  <script defer src="weather.js?v=4.0.0"></script>
-  <script defer src="memories.js?v=4.0.0"></script>
-  <script defer src="app.js?v=4.0.0"></script>
+  <link rel="stylesheet" href="styles.css?v=6.0.0">
+  <script defer src="weather.js?v=6.0.0"></script>
+  <script defer src="widgets.js?v=6.0.0"></script>
+  <script defer src="app.js?v=6.0.0"></script>
 </head>
 <body>
   <main id="stage" class="stage">
@@ -22,27 +22,24 @@
         </div>
       </header>
       <div id="dashboard" class="dashboard">
-        <section class="glass memories" aria-labelledby="memories-title">
-          <header class="card-header"><h2 id="memories-title">Memories</h2><p id="photo-position"></p></header>
-          <div id="photo-frame" class="photo-frame">
-            <img id="photo-a" class="photo" alt="">
-            <img id="photo-b" class="photo" alt="">
-            <div id="photo-empty" class="photo-empty">
-              <span class="photo-mark" aria-hidden="true"></span>
-              <p id="photo-empty-title">Your photos belong here</p>
-              <button id="photo-add" class="glass pill" type="button">Add photos</button>
-            </div>
-          </div>
-          <footer class="memory-footer">
-            <p id="photo-caption"></p>
-            <nav id="photo-controls" aria-label="Slideshow controls" hidden>
-              <button id="photo-prev" class="glass icon-button" type="button" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
-              <button id="photo-play" class="glass icon-button" type="button" aria-label="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button>
-              <button id="photo-next" class="glass icon-button" type="button" aria-label="Next photo"><span aria-hidden="true">›</span></button>
-              <button id="photo-expand" class="glass icon-button" type="button" aria-label="Expand slideshow"><span class="expand-icon" aria-hidden="true"></span></button>
-            </nav>
-          </footer>
-        </section>
+        <div class="briefing">
+          <section class="glass sports" aria-labelledby="sports-title">
+            <header class="card-header"><h2 id="sports-title">Sports</h2><span id="sports-source" class="widget-meta">ESPN</span></header>
+            <div id="league-tabs" class="league-tabs" aria-label="Choose a league"></div>
+            <div id="sports-results"><p>Loading scores and schedules?</p></div>
+          </section>
+          <section class="glass market" aria-labelledby="market-title">
+            <header class="card-header"><h2 id="market-title">S&amp;P 500</h2><span class="widget-meta">FRED</span></header>
+            <p id="market-value">?</p>
+            <p id="market-change">Loading market close?</p>
+            <p id="market-date" class="widget-meta"></p>
+          </section>
+          <section class="glass news" aria-labelledby="news-title">
+            <header class="card-header"><h2 id="news-title">Top headlines</h2><button id="next-headline" class="glass pill" type="button" aria-label="Next headline">Next ?</button></header>
+            <p id="headline">Loading headlines?</p>
+            <p class="widget-meta"><a href="https://www.bbc.com/news" tabindex="-1">BBC News</a><span id="news-source"></span></p>
+          </section>
+        </div>
         <section class="glass weather" aria-labelledby="weather-title">
           <header class="card-header"><h2 id="weather-title">Platteville, WI</h2><span class="weather-zone">Central Time</span></header>
           <p id="weather-status" class="weather-status" role="status">Getting the latest weather…</p>
@@ -75,7 +72,6 @@
       <section id="settings-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
         <header class="panel-header"><h2 id="settings-title">Settings</h2><button class="glass pill" type="button" data-back>Back</button></header>
         <div class="panel-list">
-          <button id="photos-link" class="glass setting" type="button">Manage Memories <span aria-hidden="true">›</span></button>
           <button id="appearance-link" class="glass setting" type="button">Appearance <span aria-hidden="true">›</span></button>
           <button id="countdown-link" class="glass setting" type="button">Countdown <span aria-hidden="true">›</span></button>
           <button id="sound" class="glass setting" type="button">Startup chime <span class="value"></span></button>
@@ -83,23 +79,6 @@
           <button id="resume-welcome" class="glass setting" type="button">Welcome after resume <span class="value"></span></button>
         </div>
         <p id="storage-status" class="form-status" role="status"></p>
-      </section>
-
-      <section id="photos-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="photos-title" hidden>
-        <header class="panel-header"><h2 id="photos-title">Manage Memories</h2><button class="glass pill" type="button" data-back>Back</button></header>
-        <div class="panel-list">
-          <button id="import-photos" class="glass setting" type="button">Import photos from this device <span aria-hidden="true">+</span></button>
-          <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple hidden>
-          <button id="browse-photo" class="glass setting" type="button" hidden>Browse imported photos <span id="import-count" class="value"></span></button>
-          <label id="photo-caption-field" class="field" hidden>Caption <input id="caption-input" type="text" maxlength="90" autocomplete="off"></label>
-          <div id="photo-actions" class="split-actions" hidden>
-            <button id="save-caption" class="glass setting" type="button">Save caption</button>
-            <button id="remove-photo" class="glass setting" type="button">Remove photo</button>
-          </div>
-          <button id="shuffle" class="glass setting" type="button">Shuffle slideshow <span class="value"></span></button>
-          <button id="manifest" class="glass setting" type="button">Use site photo manifest <span class="value"></span></button>
-        </div>
-        <p id="photo-status" class="form-status" role="status"></p>
       </section>
 
       <section id="appearance-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="appearance-title" hidden>
