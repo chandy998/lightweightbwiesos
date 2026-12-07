@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,7 +7,7 @@
   <title>Light weight B weis OS</title>
   <link rel="stylesheet" href="styles.css?v=6.0.0">
   <script defer src="weather.js?v=6.0.0"></script>
-  <script defer src="widgets.js?v=6.0.0"></script>
+  <script defer src="widgets.js?v=6.0.0-feed-fix"></script>
   <script defer src="app.js?v=6.0.0"></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
             <div id="sports-results"><p>Loading scores and schedules?</p></div>
           </section>
           <section class="glass market" aria-labelledby="market-title">
-            <header class="card-header"><h2 id="market-title">S&amp;P 500</h2><span class="widget-meta">FRED</span></header>
+            <header class="card-header"><h2 id="market-title">S&amp;P 500</h2><span id="market-source" class="widget-meta"></span></header>
             <p id="market-value">?</p>
             <p id="market-change">Loading market close?</p>
             <p id="market-date" class="widget-meta"></p>
