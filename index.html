@@ -5,69 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1320">
   <title>Light weight B weis OS</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script defer src="app.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4.0.0">
+  <script defer src="weather.js?v=4.0.0"></script>
+  <script defer src="memories.js?v=4.0.0"></script>
+  <script defer src="app.js?v=4.0.0"></script>
 </head>
 <body>
   <main id="stage" class="stage">
     <div class="wallpaper" aria-hidden="true"><div class="wallpaper-image"></div><div class="light"></div></div>
-
-    <header class="hero">
-      <h1><span id="salutation">Good evening,</span><span class="hero-name"> Light weight B weis.</span></h1>
-      <div class="hero-time">
-        <div class="clock"><time id="clock">--:--</time><span id="period"></span></div>
-        <p id="full-date"></p>
-      </div>
-    </header>
-
-    <div id="dashboard" class="dashboard">
-      <div class="widget-row primary">
-        <button id="weather-widget" class="widget glass weather" type="button" aria-labelledby="weather-heading weather-place" aria-describedby="weather-empty">
-          <span class="widget-top"><span id="weather-heading" class="widget-title">Weather</span><span class="corner" aria-hidden="true">↗</span></span>
-          <span id="weather-place" class="location">Set a location</span>
-          <span id="weather-empty" class="empty">Weather stays off until you choose a location.</span>
-          <span id="weather-reading" class="weather-reading" hidden>
-            <span class="weather-now"><span id="temperature" class="temperature"></span><span class="weather-detail"><span id="conditions"></span><span id="high-low" class="muted"></span></span></span>
-            <span id="forecast" class="forecast" hidden></span>
-            <span id="weather-source" class="fine"></span>
-          </span>
-        </button>
-        <button id="calendar-widget" class="widget glass calendar" type="button" aria-labelledby="calendar-heading" aria-describedby="month-day weekday month-year upcoming">
-          <span class="widget-top"><span id="calendar-heading" class="widget-title">Calendar</span><span class="corner" aria-hidden="true">↗</span></span>
-          <span class="calendar-date"><span id="month-day" class="day-number"></span><span class="calendar-text"><span id="weekday"></span><span id="month-year" class="muted"></span></span></span>
-          <span id="upcoming" class="upcoming"></span>
-        </button>
-        <button id="ambience-widget" class="widget glass ambience" type="button" aria-labelledby="ambience-heading theme-name">
-          <span class="widget-top"><span id="ambience-heading" class="widget-title">Ambience</span><span class="corner" aria-hidden="true">↗</span></span>
-          <span class="theme-preview" aria-hidden="true"></span>
-          <span class="theme-caption"><span id="theme-name"></span><span id="theme-mode" class="muted"></span></span>
-        </button>
-      </div>
-      <div class="widget-row secondary">
-        <section class="widget glass media" aria-labelledby="media-title">
-          <span class="media-symbol" aria-hidden="true">♪</span>
-          <div><h2 id="media-title" class="widget-title">Music &amp; Media</h2><p>Nothing playing</p></div>
+    <div id="composition" class="composition">
+      <header class="hero">
+        <h1><span id="salutation">Good evening,</span><span class="hero-name"> Light weight B weis.</span></h1>
+        <div class="hero-time">
+          <div class="clock"><time id="clock">--:--</time><span id="period"></span></div>
+          <p id="full-date"></p>
+        </div>
+      </header>
+      <div id="dashboard" class="dashboard">
+        <section class="glass memories" aria-labelledby="memories-title">
+          <header class="card-header"><h2 id="memories-title">Memories</h2><p id="photo-position"></p></header>
+          <div id="photo-frame" class="photo-frame">
+            <img id="photo-a" class="photo" alt="">
+            <img id="photo-b" class="photo" alt="">
+            <div id="photo-empty" class="photo-empty">
+              <span class="photo-mark" aria-hidden="true"></span>
+              <p id="photo-empty-title">Your photos belong here</p>
+              <button id="photo-add" class="glass pill" type="button">Add photos</button>
+            </div>
+          </div>
+          <footer class="memory-footer">
+            <p id="photo-caption"></p>
+            <nav id="photo-controls" aria-label="Slideshow controls" hidden>
+              <button id="photo-prev" class="glass icon-button" type="button" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+              <button id="photo-play" class="glass icon-button" type="button" aria-label="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button>
+              <button id="photo-next" class="glass icon-button" type="button" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+              <button id="photo-expand" class="glass icon-button" type="button" aria-label="Expand slideshow"><span class="expand-icon" aria-hidden="true"></span></button>
+            </nav>
+          </footer>
         </section>
-        <button id="message-widget" class="widget glass message" type="button" aria-labelledby="message-title" aria-describedby="daily-message">
-          <span class="widget-top"><span id="message-title" class="widget-title">Daily Message</span><span class="corner" aria-hidden="true">↗</span></span>
-          <span id="daily-message" class="message-text"></span>
-        </button>
+        <section class="glass weather" aria-labelledby="weather-title">
+          <header class="card-header"><h2 id="weather-title">Platteville, WI</h2><span class="weather-zone">Central Time</span></header>
+          <p id="weather-status" class="weather-status" role="status">Getting the latest weather…</p>
+          <div id="weather-content" hidden>
+            <div class="weather-main">
+              <div><p id="temperature" class="temperature"></p><p id="conditions" class="conditions"></p></div>
+              <span id="weather-icon" class="weather-icon" aria-hidden="true"><i></i><b></b></span>
+            </div>
+            <p id="weather-summary" class="weather-summary"></p>
+            <div class="weather-details">
+              <div id="wind-block"><span>Wind</span><strong id="wind"></strong></div>
+              <div id="rain-block"><span>Precipitation</span><strong id="rain"></strong></div>
+              <div id="sun-block"><span>Sunrise / sunset</span><strong id="sun"></strong></div>
+            </div>
+            <div id="forecast" class="forecast" aria-label="Upcoming forecast"></div>
+            <p class="weather-credit">Open-Meteo · Model estimate</p>
+          </div>
+        </section>
       </div>
-      <footer class="dashboard-footer">
+      <footer id="footer" class="display-footer">
+        <button id="countdown-widget" class="glass countdown" type="button" hidden>
+          <span id="countdown-name"></span><strong id="countdown-value"></strong>
+        </button>
         <button id="open-settings" class="glass pill" type="button"><span class="sliders" aria-hidden="true"></span>Settings</button>
       </footer>
     </div>
 
     <div id="welcome" class="welcome" hidden aria-hidden="true"><p>Welcome, Light weight B weis.</p></div>
-
     <div id="dialog-layer" class="dialog-layer" hidden>
       <section id="settings-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
         <header class="panel-header"><h2 id="settings-title">Settings</h2><button class="glass pill" type="button" data-back>Back</button></header>
         <div class="panel-list">
+          <button id="photos-link" class="glass setting" type="button">Manage Memories <span aria-hidden="true">›</span></button>
           <button id="appearance-link" class="glass setting" type="button">Appearance <span aria-hidden="true">›</span></button>
-          <button id="weather-link" class="glass setting" type="button">Weather location <span aria-hidden="true">›</span></button>
-          <button id="calendar-link" class="glass setting" type="button">Calendar events <span aria-hidden="true">›</span></button>
-          <button id="messages-link" class="glass setting" type="button">Daily messages <span aria-hidden="true">›</span></button>
+          <button id="countdown-link" class="glass setting" type="button">Countdown <span aria-hidden="true">›</span></button>
           <button id="sound" class="glass setting" type="button">Startup chime <span class="value"></span></button>
           <button id="clock-format" class="glass setting" type="button">Clock format <span class="value"></span></button>
           <button id="resume-welcome" class="glass setting" type="button">Welcome after resume <span class="value"></span></button>
@@ -75,52 +85,44 @@
         <p id="storage-status" class="form-status" role="status"></p>
       </section>
 
+      <section id="photos-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="photos-title" hidden>
+        <header class="panel-header"><h2 id="photos-title">Manage Memories</h2><button class="glass pill" type="button" data-back>Back</button></header>
+        <div class="panel-list">
+          <button id="import-photos" class="glass setting" type="button">Import photos from this device <span aria-hidden="true">+</span></button>
+          <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple hidden>
+          <button id="browse-photo" class="glass setting" type="button" hidden>Browse imported photos <span id="import-count" class="value"></span></button>
+          <label id="photo-caption-field" class="field" hidden>Caption <input id="caption-input" type="text" maxlength="90" autocomplete="off"></label>
+          <div id="photo-actions" class="split-actions" hidden>
+            <button id="save-caption" class="glass setting" type="button">Save caption</button>
+            <button id="remove-photo" class="glass setting" type="button">Remove photo</button>
+          </div>
+          <button id="shuffle" class="glass setting" type="button">Shuffle slideshow <span class="value"></span></button>
+          <button id="manifest" class="glass setting" type="button">Use site photo manifest <span class="value"></span></button>
+        </div>
+        <p id="photo-status" class="form-status" role="status"></p>
+      </section>
+
       <section id="appearance-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="appearance-title" hidden>
         <header class="panel-header"><h2 id="appearance-title">Appearance</h2><button class="glass pill" type="button" data-back>Back</button></header>
         <div class="panel-list">
           <button id="theme-select" class="glass setting" type="button">Wallpaper <span class="value"></span></button>
           <button id="auto-theme" class="glass setting" type="button">Automatic day / night <span class="value"></span></button>
-          <button id="motion" class="glass setting" type="button">Ambient movement <span class="value"></span></button>
+          <button id="motion" class="glass setting" type="button">Ambient wallpaper movement <span class="value"></span></button>
           <button id="reduced-motion" class="glass setting" type="button">Reduced motion <span class="value"></span></button>
+          <button id="layout-shift" class="glass setting" type="button">Periodic layout shift <span class="value"></span></button>
         </div>
-        <p class="panel-note">Automatic uses Graphite from 6 AM to 6 PM and Midnight overnight.</p>
+        <p class="panel-note">Late-night dimming applies to this webpage.</p>
       </section>
 
-      <section id="weather-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="location-title" hidden>
-        <header class="panel-header"><h2 id="location-title">Weather location</h2><button class="glass pill" type="button" data-back>Back</button></header>
+      <section id="countdown-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="countdown-title" hidden>
+        <header class="panel-header"><h2 id="countdown-title">Countdown</h2><button class="glass pill" type="button" data-back>Back</button></header>
         <div class="panel-list">
-          <label class="field">City <input id="city" type="text" maxlength="64" autocomplete="off" placeholder="Enter a city name"></label>
-          <button id="search-city" class="glass setting" type="button">Search Open-Meteo <span aria-hidden="true">›</span></button>
-          <button id="cycle-location" class="glass setting" type="button" hidden>Next match <span id="match-count" class="value"></span></button>
-          <button id="save-location" class="glass setting" type="button" hidden>Use this location <span id="match-name" class="value"></span></button>
-          <button id="weather-units" class="glass setting" type="button">Temperature units <span class="value"></span></button>
-          <button id="retry-weather" class="glass setting" type="button" hidden>Refresh weather</button>
-          <button id="clear-location" class="glass setting" type="button" hidden>Remove location</button>
+          <button id="countdown-type" class="glass setting" type="button">Event type <span class="value"></span></button>
+          <label id="countdown-label-field" class="field">Display name <input id="countdown-label" type="text" maxlength="42" autocomplete="off" placeholder="Optional"></label>
+          <label id="countdown-date-field" class="field">Target date <input id="countdown-date" type="text" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD"></label>
+          <button id="save-countdown" class="glass setting" type="button">Save countdown</button>
         </div>
-        <p id="location-status" class="form-status" role="status"></p>
-      </section>
-
-      <section id="calendar-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="event-title" hidden>
-        <header class="panel-header"><h2 id="event-title">Calendar events</h2><button class="glass pill" type="button" data-back>Back</button></header>
-        <div class="panel-list">
-          <label class="field">Event <input id="event-name" type="text" maxlength="55" autocomplete="off"></label>
-          <label class="field">Date <input id="event-date" type="text" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off"></label>
-          <button id="add-event" class="glass setting" type="button">Add event <span aria-hidden="true">+</span></button>
-          <button id="cycle-event" class="glass setting" type="button" hidden>Browse saved events <span id="event-count" class="value"></span></button>
-          <button id="remove-event" class="glass setting" type="button" hidden>Remove selected event <span id="event-selection" class="value"></span></button>
-        </div>
-        <p id="event-status" class="form-status" role="status"></p>
-      </section>
-
-      <section id="messages-panel" class="panel glass" role="dialog" aria-modal="true" aria-labelledby="messages-title" hidden>
-        <header class="panel-header"><h2 id="messages-title">Daily messages</h2><button class="glass pill" type="button" data-back>Back</button></header>
-        <div class="panel-list">
-          <label class="message-field" for="message-input">One message per line · up to 12 messages, 100 characters each</label>
-          <textarea id="message-input" rows="5" maxlength="1211"></textarea>
-          <button id="save-messages" class="glass setting" type="button">Save messages</button>
-          <button id="reset-messages" class="glass setting" type="button">Restore defaults</button>
-        </div>
-        <p id="message-status" class="form-status" role="status"></p>
+        <p id="countdown-status" class="form-status" role="status"></p>
       </section>
     </div>
   </main>
